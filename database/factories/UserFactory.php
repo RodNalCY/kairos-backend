@@ -29,6 +29,13 @@ class UserFactory extends Factory
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
+            'is_verified' => false,
+            'verified_at' => null,
+            'bio' => null,
+            'avatar_url' => null,
+            'intent' => null,
+            'interests' => [],
+            'social_links' => [],
             'remember_token' => Str::random(10),
         ];
     }
@@ -40,6 +47,26 @@ class UserFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'email_verified_at' => null,
+        ]);
+    }
+
+    public function withCompletedProfile(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'bio' => 'Tomando un café y abierto a conversar.',
+            'intent' => 'amistad',
+            'interests' => ['Café', 'Música en vivo', 'Tecnología'],
+            'social_links' => [
+                'instagram' => '@kairos.user',
+            ],
+        ]);
+    }
+
+    public function identityVerified(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'is_verified' => true,
+            'verified_at' => now(),
         ]);
     }
 }
